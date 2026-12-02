@@ -23,7 +23,12 @@ class Node {
   getAttribute(key) { return this.attributes[key]; }
   setAttribute(key, value) { this.attributes[key] = value; }
   hasAttribute(key) { return Object.hasOwn(this.attributes, key); }
-  querySelectorAll(selector) { return this.children[selector] || []; }
+  querySelectorAll(selector) {
+    if (selector === 'input#server[name=server]') {
+      return (this.children['input[name=server]'] || []).filter((node) => node.getAttribute('id') === 'server');
+    }
+    return this.children[selector] || [];
+  }
   getClientRects() { return this.hidden ? [] : [{}]; }
   click() { this.clicks += 1; }
   dispatchEvent() { this.setAttribute('aria-expanded', 'true'); }
@@ -57,7 +62,7 @@ function fixture() {
   const dialog = new Node();
   const form = new Node();
   const fields = {
-    title: new Node(), endpoint: new Node(), description: new Node(),
+    title: new Node(), endpoint: new Node('', { id: 'server', name: 'server' }), description: new Node(),
   };
   const submit = new Node('Connector toevoegen');
   const auth = new Node('Automatisch detecteren');
@@ -73,7 +78,7 @@ function fixture() {
   };
   dialog.children = { 'h1,h2,h3,[role=heading]': [formHeading], form: [form] };
   form.children = {
-    'input[name=title][type=text]': [fields.title], 'input#server[name=server]': [fields.endpoint],
+    'input[name=title][type=text]': [fields.title], 'input[name=server]': [fields.endpoint],
     'input#description[name=description]': [fields.description], 'input[type=password]': [],
     'button[type=submit]': [submit], button: [submit, auth], 'button,[role=combobox]': [submit, auth],
   };
@@ -156,7 +161,7 @@ test('a Polish site language is recognised by structure and connector words', ()
   f.auth.innerText = 'Wykryj automatycznie';
   // The dialog heading is translated: its own address field identifies it.
   f.dialog.children['h1,h2,h3,[role=heading]'][0].innerText = 'Dodaj niestandardowy konektor';
-  f.dialog.children['input#server[name=server]'] = [f.fields.endpoint];
+  f.dialog.children['input[name=server]'] = [f.fields.endpoint];
   for (const stage of ['open-menu', 'open-form', 'title', 'endpoint', 'description']) assert.equal(f.run(stage).state, 'advanced', stage);
   assert.equal(f.formEntry.clicks, 1);
   assert.deepEqual(f.run('submit'), { state: 'wait', reason: 'detect-kick' });
@@ -187,4 +192,26 @@ test('two candidate menus or entries are never guessed between', () => {
   f.scope.document.children['[role=menuitem]'] = [f.formEntry, new Node('Własny serwer MCP')];
   assert.deepEqual(f.run('open-form'), { state: 'wait' });
   assert.equal(f.formEntry.clicks, 0);
+});
+
+test('enrollment fills the server field when Mistral generates its id', () => {
+  for (const heading of ['Add custom connector', 'Ajouter un connecteur personnalisé']) {
+    const f = fixture();
+    f.dialog.children['h1,h2,h3,[role=heading]'][0].innerText = heading;
+    f.fields.endpoint.setAttribute('id', '_r_9b_');
+    f.dialog.children['input[name=server]'] = [f.fields.endpoint];
+    for (const stage of ['open-menu', 'open-form', 'title', 'endpoint', 'description']) {
+      assert.equal(f.run(stage).state, 'advanced', heading + ' / ' + stage);
+    }
+    assert.equal(f.fields.endpoint.value, input.endpoint);
+  }
+});
+
+test('two visible server fields keep the wizard waiting before it fills anything', () => {
+  const f = fixture();
+  f.form.children['input[name=server]'].push(new Node('', { id: '_r_9c_', name: 'server' }));
+  assert.deepEqual(f.run('title'), { state: 'wait' });
+  assert.equal(f.fields.title.value, '');
+  assert.equal(f.fields.endpoint.value, '');
+  assert.equal(f.submit.clicks, 0);
 });

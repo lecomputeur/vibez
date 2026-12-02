@@ -69,12 +69,12 @@
 
   // The custom connector dialog: its heading, or else its own address field.
   const dialog = unique(document, '[role=dialog]', (node) => Boolean(unique(node, headings, (heading) =>
-    formLabel.test(heading.innerText.trim()))) || Boolean(unique(node, 'input#server[name=server]')));
+    formLabel.test(heading.innerText.trim()))) || Boolean(unique(node, 'input[name=server]')));
   if (!dialog) return { state: 'wait' };
   const form = unique(dialog, 'form');
   if (!form) return { state: 'wait' };
   const titleField = unique(form, 'input[name=title][type=text]');
-  const endpointField = unique(form, 'input#server[name=server]');
+  const endpointField = unique(form, 'input[name=server]');
   const descriptionField = unique(form, 'input#description[name=description]');
   if (!titleField || !endpointField || !descriptionField) return { state: 'wait' };
 
