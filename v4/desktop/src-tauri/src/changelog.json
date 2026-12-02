@@ -1,6 +1,13 @@
 {
  "versions": [
   {
+   "version": "4.0.2",
+   "date": "2026-12-02",
+   "changes": [
+    "Fix linking a local folder to Mistral Work when the custom connector form generates a new ID for the server field."
+   ]
+  },
+  {
    "version": "4.0.1",
    "date": "2026-11-26",
    "changes": [

@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "version": "4.0.1",
+  "version": "4.0.2",
   "stage": "development",
   "installed_version": "4.0.0-alpha.26",
-  "published_version": "4.0.0",
+  "published_version": "4.0.1",
   "stable_version": "3.0.9",
   "channel": "v4-alpha",
   "source_private": false,
@@ -46,11 +46,10 @@
     "macos-arm64"
   ],
   "changes": [
-    "Fix Linux dictation in Mistral Work with explicit microphone consent and PCM WAV audio.",
-    "Prepare the one-time upgrade from VibeZ 3 for Linux DEB, RPM, Arch and AppImage installations."
+    "Fix linking a local folder to Mistral Work when the custom connector form generates a new ID for the server field."
   ],
   "related_issues": [
-    102
+    106
   ],
-  "download_highlights": "Linux dictation works in Mistral Work, with explicit microphone consent and recordings in PCM WAV."
+  "download_highlights": "Local folders can be linked using the updated Mistral Work connector form."
 }

@@ -1,6 +1,6 @@
 [package]
 name = "vibez4-alpha"
-version = "4.0.1"
+version = "4.0.2"
 description = "VibeZ 3 desktop client for Mistral Vibe"
 edition = "2021"
 license = "MIT"
