@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        VibeZ for Linux is still supported: Linux reports are read and fixed where possible. VibeZ for Windows and macOS is no longer updated; please use the official [Vibe Desktop](https://mistral.ai/products/vibe/) there.
+        Use this form to report a problem with the VibeZ Linux desktop client.
 
         Thank you for helping improve VibeZ. You do not need to know whether the cause is VibeZ or Mistral before reporting it.
         English is helpful, but you are welcome to describe the problem in your own language.
@@ -18,27 +18,15 @@ body:
     attributes:
       label: Exact VibeZ version
       description: Copy the version from Settings or the window title. Older versions may show it under About.
-      placeholder: "4.0.0 or 3.2.0"
-    validations:
-      required: true
-
-  - type: dropdown
-    id: operating-system
-    attributes:
-      label: Operating system
-      options:
-        - Linux
-        - Windows
-        - macOS
-        - Other / not sure
+      placeholder: "e.g. 4.0.2"
     validations:
       required: true
 
   - type: input
     id: os-version
     attributes:
-      label: System version / Linux distribution and desktop
-      placeholder: "Ubuntu 24.04 Cinnamon, openSUSE Leap 16 KDE, Windows 11, macOS 15..."
+      label: Linux distribution, version and desktop
+      placeholder: "e.g. Linux Mint 22.3 Cinnamon or Fedora KDE"
     validations:
       required: true
 
@@ -53,10 +41,6 @@ body:
         - Flatpak
         - AppImage
         - Arch / Pacman
-        - Windows Setup EXE
-        - Windows MSI
-        - macOS DMG
-        - Microsoft Store
         - Other
         - Not sure
     validations:
@@ -68,8 +52,8 @@ body:
       label: Processor architecture (if known)
       options:
         - Not sure
-        - x64 / x86_64 / Intel Mac
-        - ARM64 / aarch64 / Apple Silicon
+        - x64 / x86_64
+        - ARM64 / aarch64
         - Other
 
   - type: textarea

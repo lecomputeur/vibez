@@ -2,10 +2,8 @@
 """Point the public download texts at the current V4 Alpha.
 
 The public repository (lecomputeur/vibez) carries the download buttons and a
-short highlights paragraph in README.md and docs/ (index, Linux). VibeZ is
-winding down now that Mistral released the official Vibe Desktop; only Linux is
-still released, and the Windows and macOS pages are a fixed archive. These
-three files once fell behind; this tool rewrites them from
+short highlights paragraph in README.md and docs/ (index, Linux). This tool
+updates the version, links and highlights in those three files from
 `management/release.json`:
 
   python3 tools/refresh-alpha-downloads.py --site <clone of lecomputeur/vibez>

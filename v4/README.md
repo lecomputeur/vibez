@@ -1,10 +1,10 @@
-# VibeZ V4
+# VibeZ 4 for Linux
 
-VibeZ V4 is a desktop client for Mistral's web conversations (Work and Code) that adds local project folders. You link a folder on your computer to a Mistral project or conversation, browse its files in the side panel and review every proposed change before it is saved. It is a Rust/Tauri 2 app with a Python engine for the local file connector.
+VibeZ V4 is an independent Linux desktop client for Mistral Vibe (Work and Code) that adds local project folders. You link a folder on your computer to a Mistral project or conversation, browse its files in the side panel and review every proposed change before it is saved. It is a Rust/Tauri 2 app with a Python engine for the local file connector.
 
-VibeZ 4 is the supported version for Linux. It uses the app identity `nl.lecomputeur.vibez4.alpha` and its own profile and settings. The archived VibeZ 3 source is in [`../desktop/`](../desktop/).
+VibeZ 4 uses the app identity `nl.lecomputeur.vibez4.alpha` and its own profile and settings. The archived VibeZ 3 source is in [`../desktop/`](../desktop/).
 
-Download the current version from the [releases](https://github.com/lecomputeur/vibez/releases); contribution guidelines are in [`../CONTRIBUTING.md`](../CONTRIBUTING.md).
+Download the current version from the [Linux installation guide](https://lecomputeur.github.io/vibez/linux.html#v4-alpha). Contribution guidelines are in [`../CONTRIBUTING.md`](../CONTRIBUTING.md).
 
 ## Layout
 
@@ -46,7 +46,7 @@ Source files are allow-listed. A new source file must be added to `management/so
 
 ## Releases and signing
 
-Releases are built and signed by the maintainer with `tools/release-alpha.py` (version bump, frozen source, Linux packages, signed Linux-only update feeds, draft prerelease). Since Mistral released the official Vibe Desktop (17 November 2026), VibeZ is winding down and releases are Linux-only. The maintainer's release working tree is kept in step with this folder by `tools/sync-public-v4.py`: `pull` brings merged pull requests in (and stops when a file changed on both sides), `push --pr` offers the maintainer's own changes as a pull request, and `release-alpha.py bump` refuses to start while merged changes are missing. Signing keys, notarization credentials and the update-feed key are never in this repository; a pull request never needs them.
+Releases are built and signed by the maintainer with `tools/release-alpha.py` (version bump, frozen source, Linux packages, signed Linux-only update feeds, draft prerelease). The maintainer's release working tree is kept in step with this folder by `tools/sync-public-v4.py`: `pull` brings merged pull requests in (and stops when a file changed on both sides), `push --pr` offers the maintainer's own changes as a pull request, and `release-alpha.py bump` refuses to start while merged changes are missing. Signing keys and the update-feed key are never in this repository; a pull request never needs them.
 
 ### Moving Linux users from VibeZ 3 to 4
 

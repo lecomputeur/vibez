@@ -4,26 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="index,follow">
-  <meta name="description" content="VibeZ code signing policy for Windows and macOS releases.">
+  <meta name="description" content="How VibeZ distributes Linux releases and verifies updates.">
   <link rel="canonical" href="https://lecomputeur.github.io/vibez/code-signing-policy.html">
   <link rel="icon" href="icon.png">
   <title>VibeZ Code signing policy</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="site-header"><nav aria-label="Primary navigation"><a class="brand" href="./">VibeZ</a><div class="nav-links"><a href="windows.html">Windows</a><a href="macos.html">macOS</a><a href="linux.html">Linux</a><a href="https://github.com/lecomputeur/vibez/releases/latest">Downloads</a><a href="https://github.com/lecomputeur/vibez">GitHub</a></div></nav></header>
+<header class="site-header"><nav aria-label="Primary navigation">
+  <a class="brand" href="./">VibeZ</a>
+  <div class="nav-links">
+    <a href="linux.html">Download for Linux</a>
+    <a href="contribute.html">Report a problem</a>
+    <a href="https://github.com/lecomputeur/vibez">GitHub</a>
+  </div>
+</nav></header>
 <main>
   <section class="details">
     <p class="eyebrow">Security · Release integrity</p>
     <h1>Code signing policy</h1>
-    <p>VibeZ 3 uses a platform-specific release policy. Every official package is built by GitHub Actions from the public repository and accompanied by SHA-256 checksums.</p>
+    <p>Le Computeur publishes the Linux packages on <a href="https://github.com/lecomputeur/vibez/releases/latest">GitHub Releases</a>. The <a href="linux.html#v4-alpha">download guide</a> links to the files for the current version.</p>
 
-    <h2>Windows</h2>
-    <p>The Windows x64 NSIS installer downloaded directly from GitHub is unsigned and can trigger Microsoft SmartScreen. Users should download it only from the official repository and verify its SHA-256 checksum.</p>
-    <p>The recommended trusted route is <a href="https://apps.microsoft.com/detail/9NR7L2G4MS08">VibeZ Desktop in the Microsoft Store</a>. The Store-upload MSIX uses the existing Partner Center identity and is unsigned. Microsoft validates and signs packages delivered through the Store; creating the upload file does not submit or publish it.</p>
-
-    <h2>macOS</h2>
-    <p>VibeZ 3 macOS production builds use an Apple Developer ID Application certificate, Hardened Runtime and Apple notarization. The release workflow verifies the signature, Gatekeeper acceptance and stapled notarization before publication.</p>
+    <h2>Linux updates</h2>
+    <p>VibeZ 4 uses signed update channels. The native package updater verifies the release manifest signature and checks the downloaded package against the size and SHA-256 digest in the manifest.</p>
 
     <h2>Project roles</h2>
     <ul>
@@ -32,13 +35,11 @@
       <li><strong>Signing approver:</strong> <a href="https://github.com/lecomputeur">@lecomputeur</a></li>
     </ul>
 
-    <h2>Privacy</h2>
-    <p>See the <a href="https://github.com/lecomputeur/vibez/blob/main/PRIVACY.md">VibeZ Privacy Policy</a>. VibeZ connects to the Mistral Vibe service at the user's request and to GitHub for release/update checks. VibeZ does not independently sell user data or operate an advertising network.</p>
-
-    <h2>Release integrity</h2>
-    <p>Official releases are built with GitHub Actions from the public repository. Release downloads include SHA-256 checksums. macOS artifacts are published only after signing and notarization checks succeed. An unsigned Windows artifact is never presented as signed.</p>
   </section>
 </main>
-<footer><p><a href="./">VibeZ home</a> · <a href="https://github.com/lecomputeur/vibez/releases">Releases</a> · <a href="https://github.com/lecomputeur/vibez/blob/main/PRIVACY.md">Privacy Policy</a></p></footer>
+<footer>
+  <p>VibeZ is an independent, MIT-licensed project. Mistral provides the online service and manages accounts and plans.</p>
+  <p><a href="https://github.com/lecomputeur/vibez">GitHub</a> · <a href="contribute.html">Report a Linux problem</a> · <a href="https://github.com/lecomputeur/vibez/blob/main/PRIVACY-V4.md">Privacy</a> · <a href="code-signing-policy.html">Signing policy</a></p>
+</footer>
 </body>
 </html>

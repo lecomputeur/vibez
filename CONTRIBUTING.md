@@ -1,6 +1,6 @@
 # Help improve VibeZ
 
-VibeZ for Linux is still supported, so Linux bug reports are the most useful help right now. Testing, wording suggestions and code help too. You do not need to be a programmer.
+VibeZ is an independent Linux client for Mistral Vibe. Reports from people using it on different Linux distributions help us reproduce problems. Testing, wording suggestions and code help too. You do not need to be a programmer.
 
 **Start here:** [Contributor guide](https://lecomputeur.github.io/vibez/contribute.html) · [Report a Linux problem](https://github.com/lecomputeur/vibez/issues/new/choose) · [Release progress](https://github.com/lecomputeur/vibez/milestones)
 
@@ -16,7 +16,7 @@ English makes reports easier to share, but your own language is welcome. Please 
 
 ## Test a release
 
-Use an installer linked from the [published releases](https://github.com/lecomputeur/vibez/releases), and record its full version. V4 Beta installs separately from VibeZ 3 and never changes it. Start with copies of files in a temporary folder.
+Use a package from the [Linux installation guide](https://lecomputeur.github.io/vibez/linux.html#v4-alpha) and record its full version. Start with copies of files in a temporary folder.
 
 Useful checks include choosing or creating a folder, connecting it to a project or conversation, switching between them, reading a file, approving or refusing an edit, and downloading a generated file. Include whether you were using Work or Code. A result on one system does not establish that every other system works.
 
@@ -24,8 +24,8 @@ For a short test result, copy this:
 
 ```text
 VibeZ version:
-OS and version / Linux distribution:
-Package and processor: (DEB / RPM / Flatpak / AppImage / Arch / EXE / MSI / DMG; x64 / ARM64)
+Linux distribution, version and desktop:
+Package and processor: (DEB / RPM / Flatpak / AppImage / Arch, CPU architecture)
 Mode: (Work / Code)
 What I tested:
 Expected result:
@@ -52,8 +52,8 @@ A proposed fix is not automatically a released fix. Please confirm again using t
 
 | Folder | App |
 |---|---|
-| [`v4/`](v4/) | VibeZ V4 (beta): Rust/Tauri app with a Python file connector. Build and test steps are in [`v4/README.md`](v4/README.md). |
-| [`desktop/`](desktop/) | VibeZ 3, the stable app. |
+| [`v4/`](v4/) | VibeZ 4 for Linux: Rust/Tauri app with a Python file connector. Build and test steps are in [`v4/README.md`](v4/README.md). |
+| [`desktop/`](desktop/) | Archived VibeZ 3 source. |
 
 - **How a contribution works:** fork this repository, create a focused branch and open a pull request against `main`. Link the related issue and describe what changed and how you checked it. For a larger change, discuss it in an issue first. The **V4 tests** workflow runs the Node, Python and Rust tests for every pull request that touches `v4/`; it needs no secrets. The maintainer reviews, merges and later ships the change in a signed release.
 - **V4 rules:** a new V4 source file must be added to `v4/management/source-files.json` and to the allowlist in `v4/.gitignore`. User-facing technical messages are in English and translated through the existing catalogs. Never commit keys, tokens, account data or personal project IDs; the live self-test reads its test projects from an untracked local file.

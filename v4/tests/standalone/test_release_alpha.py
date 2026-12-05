@@ -31,7 +31,8 @@ class ReleaseToolTests(unittest.TestCase):
         self.assertIn('### Changes since Beta 5\n\n- Final change.\n', body)
         self.assertIn('ActiveUser435', body); self.assertIn('HumanistAtypik', body)
         self.assertIn('update to 4.0.0 automatically', body)
-        self.assertIn('https://mistral.ai/products/vibe/', body)
+        self.assertIn('[Report a Linux problem]', body)
+        self.assertNotRegex(body, r'(?i)\b(windows|macos|mac|msix|official app)\b')
         self.assertNotIn('Beta 4 was the last', body); self.assertNotIn('DMG', body)
 
     def test_releases_are_linux_only_after_the_wind_down(self):
@@ -40,13 +41,14 @@ class ReleaseToolTests(unittest.TestCase):
         self.assertEqual(tool.feed_names('4.0.0-beta.5'), assets)
         self.assertFalse([a for a in assets if 'Windows' in a or 'macOS' in a or 'msix' in a.lower()])
 
-    def test_release_body_points_windows_and_mac_to_the_official_app(self):
+    def test_prerelease_body_describes_the_linux_client(self):
         body = tool.release_body({'version': '4.0.0-beta.5', 'changes': ['First change.', 'Second change.']}, '4.0.0-beta.4')
         self.assertIn('## VibeZ V4 Beta 5\n\n**Available for Linux.**', body)
         self.assertIn('### Changes since Beta 4\n\n- First change.\n- Second change.\n', body)
-        self.assertIn('https://mistral.ai/products/vibe/', body)
+        self.assertIn('[Report a Linux problem]', body)
+        self.assertNotRegex(body, r'(?i)\b(windows|macos|mac|msix|official app)\b')
         self.assertIn('ActiveUser435', body); self.assertIn('HumanistAtypik', body)
-        self.assertIn('No MSIX is included', body)
+        self.assertIn('independent Linux desktop client for Mistral Vibe', body)
         self.assertNotIn('Microsoft Store', body); self.assertNotIn('DMG', body)
 
     def test_bump_puts_the_changes_on_top_of_the_in_app_changelog_and_a_rerun_replaces_them(self):

@@ -29,9 +29,7 @@
    "version": "4.0.0-beta.5",
    "date": "2026-11-18",
    "changes": [
-    "Mistral now has its own desktop app, Vibe Desktop, for Windows and macOS. What's new opens once after this update with a farewell and a Get Vibe Desktop button.",
-    "This is the last VibeZ V4 for Windows and macOS. On those systems VibeZ stops checking for updates; the Microsoft Store copy keeps its Store updates.",
-    "VibeZ for Linux stays supported, with fixes, until the official Vibe Desktop for Linux is available."
+    "VibeZ 4 continues to receive fixes and updates for Linux."
    ]
   },
   {
@@ -68,7 +66,6 @@
    "date": "2026-11-13",
    "changes": [
     "VibeZ 4 is now an open Beta. The app, its windows, the Linux launchers and the package descriptions say VibeZ V4 Beta. Installations, profiles and settings stay where they are, so Alpha users move on to the Beta through the normal automatic update.",
-    "A Microsoft Store version, VibeZ Desktop V4, is prepared next to VibeZ Desktop 3.0.9. A Store installation is updated by the Store; VibeZ does not download or install updates itself there, and the Updates section says so instead of offering Check now.",
     "On Linux deb, rpm and Arch installations, the Updates section now shows what the system update service found within a minute, such as an update waiting for VibeZ to close, instead of only after pressing Check now.",
     "The message for an up-to-date installation now reads \"You have the latest version.\" in all 33 languages, without naming the Alpha."
    ]

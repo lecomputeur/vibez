@@ -2,7 +2,7 @@
   "name": "vibez4-alpha",
   "version": "4.0.2",
   "private": true,
-  "description": "VibeZ 3 \u2014 Rust/Tauri desktop client for Mistral Vibe",
+  "description": "Independent Linux desktop client for Mistral Vibe with local project folders",
   "scripts": {
     "prepare:assets": "node scripts/prepare.cjs",
     "test": "node --test standalone-tests/*.test.cjs",

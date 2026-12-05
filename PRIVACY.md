@@ -1,10 +1,10 @@
 # Privacy Policy
 
-Last updated: 7 October 2026
+Last updated: 5 December 2026
 
 ## Overview
 
-VibeZ 3 is an independent, open-source desktop client for Linux, Windows and macOS. It opens the official Mistral Vibe web application in the operating system's browser engine, using Rust and Tauri for its desktop controls. VibeZ does not operate its own backend and does not include analytics, advertising trackers or telemetry. The archived Electron v2 client is a separate historical application.
+This policy covers the archived VibeZ 3 desktop client. The current Linux client has a separate [VibeZ 4 privacy policy](PRIVACY-V4.md). It opens the official Mistral Vibe web application in the operating system's browser engine, using Rust and Tauri for its desktop controls. VibeZ does not operate its own backend and does not include analytics, advertising trackers or telemetry. The archived Electron v2 client is a separate historical application.
 
 ## Mistral Vibe data
 
@@ -16,11 +16,11 @@ The embedded browser stores cookies, cache and website data locally, including i
 
 ## Screenshots and clipboard
 
-The screenshot menu offers the visible VibeZ page, the full loaded page and a user-selected desktop area. Full-page capture cannot include unloaded history. The desktop selector temporarily captures screen pixels to let you choose a rectangle; the resulting PNG contains the selected area. Linux desktop selection requires X11. The system may require screen-capture permission on macOS.
+The screenshot menu offers the visible VibeZ page, the full loaded page and a user-selected desktop area. Full-page capture cannot include unloaded history. The desktop selector temporarily captures screen pixels to let you choose a rectangle; the resulting PNG contains the selected area. Linux desktop selection requires X11. Some systems require permission to capture the screen.
 
 The resulting image can be copied, saved to a user-selected PNG path, or pasted into a Chat or Work draft. The checkbox for immediate paste is enabled by default and can be turned off. VibeZ does not press Send or submit the message. **Adding an attachment may nevertheless upload it to Mistral before the message is sent, according to the website's own behaviour.** Review the selected area before using immediate paste for sensitive information.
 
-On Linux, a compatibility path transfers only VibeZ's own captured PNG to the focused composer when WebKitGTK does not expose the clipboard image. Clipboard ownership is checked so that copying something else restores ordinary paste behaviour. This does not scrape other applications' clipboard contents. Screenshot pixels normally remain in memory until Save; macOS's native interactive capture can use a temporary PNG in a private directory that is removed after capture. Files explicitly saved by the user remain on disk.
+On Linux, a compatibility path transfers only VibeZ's own captured PNG to the focused composer when WebKitGTK does not expose the clipboard image. Clipboard ownership is checked so that copying something else restores ordinary paste behaviour. This does not scrape other applications' clipboard contents. Screenshot pixels normally remain in memory until you select Save. On systems with native interactive capture, that capture can use a temporary PNG in a private directory that is removed afterwards. Files explicitly saved by the user remain on disk.
 
 VibeZ has no separate screenshot upload server. Global screenshot shortcuts are not enabled in VibeZ 3.0.2. Code workflows can save the PNG in the project rather than attach it to a chat.
 
@@ -30,7 +30,7 @@ When enabled, start-at-login registers VibeZ with the operating system. Tray/men
 
 ## Updates and network access
 
-Direct installations can check GitHub Releases for updates. Such requests disclose ordinary connection information, including the IP address, to GitHub under its policies. Automatic checking can be disabled in Settings. Download and installation remain user-confirmed. Microsoft Store installations follow Store delivery.
+Direct installations can check GitHub Releases for updates. Such requests disclose ordinary connection information, including the IP address, to GitHub under its policies. Automatic checking can be disabled in Settings. Download and installation remain user-confirmed. Store-distributed installations receive updates through their store.
 
 VibeZ requires network access for Mistral Vibe, optional GitHub update checks and user-opened external links. There is no VibeZ backend receiving application or screenshot data.
 

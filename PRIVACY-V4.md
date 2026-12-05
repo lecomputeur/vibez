@@ -1,12 +1,12 @@
 # Privacy Policy — VibeZ 4
 
-Last updated: 13 November 2026
+Last updated: 5 December 2026
 
-This policy covers VibeZ 4 (VibeZ V4 Beta, and VibeZ Desktop V4 in the Microsoft Store). VibeZ 3 has its own [privacy policy](PRIVACY.md).
+This policy covers VibeZ 4, including earlier builds and store-distributed editions. VibeZ 3 has its own [privacy policy](PRIVACY.md).
 
 ## Overview
 
-VibeZ 4 is an independent, open-source desktop client for Linux, Windows and macOS. It opens the official Mistral website in the operating system's browser engine and can connect folders on your computer to a Mistral project or conversation. VibeZ does not operate its own backend and does not include analytics, advertising trackers or telemetry. VibeZ is not affiliated with Mistral AI.
+VibeZ 4 is an independent, open-source client for Mistral Vibe on the Linux desktop. It opens the official Mistral website in the operating system's browser engine and can connect folders on your computer to a Mistral project or conversation. VibeZ does not operate its own backend and does not include analytics, advertising trackers or telemetry. VibeZ is not affiliated with Mistral AI.
 
 ## Mistral data
 
@@ -32,7 +32,7 @@ The Diagnostics window shows connection details and recent file actions on your 
 
 ## Updates and network access
 
-Direct installations check GitHub Releases for updates. Such requests disclose ordinary connection information, including the IP address, to GitHub under its policies. Microsoft Store installations are updated by the Microsoft Store and do not check GitHub. VibeZ requires network access for the Mistral website, the secure connection described above, update checks and links you open.
+Direct installations check GitHub Releases for updates. Such requests disclose ordinary connection information, including the IP address, to GitHub under its policies. Store-distributed editions receive updates through their store and skip these GitHub checks. VibeZ requires network access for the Mistral website, the secure connection described above, update checks and links you open.
 
 ## Contact and changes
 

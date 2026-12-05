@@ -7,10 +7,8 @@ behind in `_claude-build/release-alphaNN/` and stops with a clear message when
 something is missing. Nothing here publishes without the explicit `publish`
 step, and `--dry-run` prints the commands instead of running them.
 
-Since 17 November 2026 VibeZ is winding down: Mistral released the official
-Vibe Desktop for macOS and Windows. Releases are Linux-only until the official
-Linux app is available. There is no native CI for Windows or macOS and no
-Microsoft Store package any more; Beta 5 was the last version for them.
+VibeZ is an independent Linux desktop client for Mistral Vibe. Each release
+publishes five Linux x86-64 packages.
 
   bump        next version in the source tree, changes and highlights in release.json
   freeze      private git repo and source snapshot of this release
@@ -69,9 +67,7 @@ LAST_ALPHA = '4.0.0-alpha.31'
 VERSION_FILES = ['backend/standalone_engine.py', 'backend/web_connector.py', 'backend/workspace_engine.py', 'desktop/package-lock.json',
                  'desktop/package.json', 'desktop/src-tauri/Cargo.lock', 'desktop/src-tauri/Cargo.toml', 'desktop/src-tauri/tauri.conf.json']
 LINUX_FORMATS = ['AppImage', 'deb', 'flatpak', 'pkg.tar.zst', 'rpm']
-# Linux only since the wind-down (17 Nov 2026): the official Vibe Desktop serves Windows and macOS.
 RELEASE_ASSETS = ['Linux-x64.AppImage', 'Linux-x64.deb', 'Linux-x64.flatpak', 'Linux-x64.pkg.tar.zst', 'Linux-x64.rpm']
-OFFICIAL_APP = 'https://mistral.ai/products/vibe/'
 
 
 class StepError(Exception):
@@ -166,9 +162,8 @@ def final_body(spec, previous):
             'Choose the AppImage, DEB, RPM, Arch package or Flatpak for your distribution; the [Linux installation guide]'
             '(https://lecomputeur.github.io/vibez/linux.html#v4-alpha) explains each one. VibeZ 4 installs separately from VibeZ 3 and keeps its own '
             'profile and settings. Installs of the Alphas and Betas update to %s automatically.\n\n'
-            'Mistral released the official [Vibe Desktop](%s) for macOS and Windows; VibeZ for Linux stays supported until the official Linux app is available. '
             '[Report a Linux problem](https://github.com/lecomputeur/vibez/issues/new/choose) with your distribution, package format and exact version.\n'
-            ) % (spec['version'], label(previous), changes, spec['version'], OFFICIAL_APP)
+            ) % (spec['version'], label(previous), changes, spec['version'])
 
 
 def release_body(spec, previous):
@@ -179,15 +174,13 @@ def release_body(spec, previous):
     thanks = ('### Thanks\n\nThank you to [ActiveUser435](https://github.com/ActiveUser435) and [HumanistAtypik](https://github.com/HumanistAtypik) '
               'for their detailed testing and reports.\n\n')
     return ('## VibeZ V4 %s\n\n**Available for Linux.**\n\n'
-            'Mistral released the official [Vibe Desktop](%s) for macOS and Windows, so VibeZ is winding down. '
-            'Until the official Linux app is available, VibeZ keeps supporting Linux with fixes. '
-            'On Windows and macOS, please use the official app; V4 Beta 5 was the last VibeZ version for them.\n\n'
+            'VibeZ is an independent Linux desktop client for Mistral Vibe.\n\n'
             'V4 lets Mistral Work and Code use local folders you choose, with every file change shown for your approval. '
             'It installs separately from VibeZ 3 and keeps its own profile and settings.\n\n'
             '### Changes since %s\n\n%s\n%s'
             '[Report a Linux problem](https://github.com/lecomputeur/vibez/issues/new/choose) with your distribution, package format and exact version.\n\n'
-            'Automatic updates use the separate V4 channels, apart from VibeZ 3. Use an installer for the first installation. No MSIX is included.\n'
-            ) % (label(spec['version']), OFFICIAL_APP, label(previous), changes, thanks)
+            'Automatic updates use the separate V4 channels, apart from VibeZ 3. Use an installer for the first installation.\n'
+            ) % (label(spec['version']), label(previous), changes, thanks)
 
 
 def source_manifest(archive):
@@ -511,7 +504,7 @@ class Release:
         self.run(['git', 'fetch', '-q', 'origin', 'main'], cwd=gh_repo)
         self.run(['git', 'checkout', '-q', '-B', branch, 'origin/main'], cwd=gh_repo)
         self.run([sys.executable, 'tools/refresh-alpha-downloads.py', '--site', gh_repo, '--check-links'], cwd=BASE)
-        # Windows and macOS pages are a fixed archive since the wind-down.
+        # Only the download pages and the README carry the current version.
         self.run(['git', 'add', 'README.md', 'docs/index.html', 'docs/linux.html'], cwd=gh_repo)
         self.run(['git'] + AUTHOR + ['commit', '-q', '-m', 'Refresh V4 %s downloads and highlights' % self.label], cwd=gh_repo)
         # The site check wants each sitemap date to be the page's last change: today's commit.
