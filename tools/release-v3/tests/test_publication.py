@@ -4,6 +4,7 @@ import importlib.util
 import io
 import json
 import os
+import re
 from pathlib import Path
 import tempfile
 import unittest
@@ -45,18 +46,30 @@ class PublicationTests(unittest.TestCase):
     def test_path_traversal_fails(self):
         (self.root / 'SHA256SUMS').write_text('0' * 64 + '  ../outside\n')
         with self.assertRaises(ValueError): self.check()
-    def test_all_platform_pages_advertise_v3_not_v2(self):
-        for name in ('index.html', 'linux.html', 'windows.html', 'macos.html'):
-            text = (ROOT / 'docs' / name).read_text()
-            self.assertIn('VibeZ 3', text)
-            self.assertNotIn('/download/v2.', text)
-            self.assertNotIn('Latest stable release: <strong>VibeZ 2', text)
-    def test_readme_has_all_twelve_current_release_downloads(self):
-        text = (ROOT / 'README.md').read_text()
-        # Check the staged publication text against this build's package names.
-        # File availability and signed-build proof are separate publication gates.
-        for name in verify.REQUIRED:
-            self.assertIn(name, text)
+    def test_public_pages_point_to_linux_and_old_platform_urls_redirect(self):
+        for name in ('index.html', 'linux.html', 'contribute.html', 'code-signing-policy.html'):
+            page = (ROOT / 'docs' / name).read_text()
+            self.assertIn('Linux', page)
+            self.assertNotRegex(page, r'(?i)\b(windows|macos|microsoft store)\b')
+        for name in ('windows.html', 'macos.html'):
+            page = (ROOT / 'docs' / name).read_text()
+            self.assertIn('content="noindex,follow"', page)
+            self.assertIn('http-equiv="refresh" content="0; url=./"', page)
+            self.assertIn('href="./"', page)
+            self.assertNotIn('/releases/download/', page)
+
+    def test_public_download_guide_has_all_five_current_linux_packages(self):
+        readme = (ROOT / 'README.md').read_text()
+        self.assertIn('https://lecomputeur.github.io/vibez/linux.html#v4-alpha', readme)
+        self.assertNotRegex(readme, r'(?i)\b(windows|macos|microsoft store)\b')
+        release = re.search(r'/releases/tag/v(4\.\d+\.\d+(?:-(?:alpha|beta)\.\d+)?)\b', readme)
+        self.assertIsNotNone(release)
+        version = release.group(1)
+        prefix = f'https://github.com/lecomputeur/vibez/releases/download/v{version}/'
+        linux = (ROOT / 'docs/linux.html').read_text()
+        actual = set(re.findall(r'href="' + re.escape(prefix) + r'([^"]+)"', linux))
+        formats = ('deb', 'rpm', 'flatpak', 'AppImage', 'pkg.tar.zst')
+        self.assertEqual(actual, {f'VibeZ-{version}-Linux-x64.{ext}' for ext in formats})
 
 if __name__ == '__main__':
     unittest.main()
